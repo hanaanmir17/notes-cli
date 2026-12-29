@@ -27,8 +27,11 @@ def list_notes():
         print("No notes yet. Add one with: python notes.py new \"Title\"")
         return
     for path in sorted(NOTES_DIR.glob("*.md")):
-        first_line = path.read_text().splitlines()[0].lstrip("# ")
-        print(f"{path.stem:<30} {first_line}")
+        lines = path.read_text().splitlines()
+        title = lines[0] if lines else "(empty)"
+        if title.startswith("# "):
+            title = title[2:]
+        print(f"{path.stem:<30} {title}")
 
 
 def search_notes(query):
